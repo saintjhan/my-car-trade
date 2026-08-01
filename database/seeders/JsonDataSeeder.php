@@ -88,6 +88,12 @@ class JsonDataSeeder extends Seeder
             // violation on the primary key.
             if (DB::getDriverName() === 'pgsql') {
                 foreach ($tables as $table) {
+                    // car_features uses car_id as its primary key (not an
+                    // auto-increment id), so it has no sequence to reset.
+                    if ($table === 'car_features') {
+                        continue;
+                    }
+
                     DB::statement(
                         "SELECT setval(pg_get_serial_sequence('{$table}', 'id'), COALESCE((SELECT MAX(id) FROM {$table}), 1))"
                     );
