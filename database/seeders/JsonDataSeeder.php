@@ -40,15 +40,18 @@ class JsonDataSeeder extends Seeder
             'car_images',
         ];
 
-        DB::statement('SET FOREIGN_KEY_CHECKS=0');
+        // Clear existing rows children-first so re-running `db:seed` doesn't
+        // duplicate/conflict. Plain delete() (not truncate) so this works
+        // the same on MySQL, Postgres, and SQLite without touching any
+        // driver-specific FK pragma.
+        foreach (array_reverse($tables) as $table) {
+            DB::table($table)->delete();
+        }
 
         foreach ($tables as $table) {
             if (empty($data[$table])) {
                 continue;
             }
-
-            // Clear existing rows so re-running `db:seed` doesn't duplicate/conflict.
-            DB::table($table)->truncate();
 
             $rows = $data[$table];
 
@@ -78,7 +81,5 @@ class JsonDataSeeder extends Seeder
                 DB::table($table)->insert($chunk);
             }
         }
-
-        DB::statement('SET FOREIGN_KEY_CHECKS=1');
     }
 }
