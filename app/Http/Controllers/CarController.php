@@ -166,10 +166,67 @@ class CarController extends Controller
     }
 
     /**
-     * Read the feature checkboxes from the request, defaulting any
-     * unchecked box to false (unchecked checkboxes aren't submitted
-     * by the browser at all, so they need an explicit default here).
+     * Show the Manage Images page for a car: existing images with
+     * delete checkboxes and position inputs, plus a panel to add more.
      */
+    public function images(Car $car)
+    {
+        return view('car.images', compact('car'));
+    }
+
+    /**
+     * Update a car's images: apply position changes, delete any
+     * checked images, and add any newly uploaded ones.
+     */
+    public function updateImages(Request $request, Car $car)
+    {
+        request()->validate([
+            'images' => ['sometimes', 'array'],
+            'images.*' => ['image', 'max:5120'],
+            'deleted_images' => ['sometimes', 'array'],
+            'deleted_images.*' => ['integer'],
+            'positions' => ['sometimes', 'array'],
+            'positions.*' => ['integer', 'min:1'],
+        ]);
+
+        $existingCount = $car->images()->count();
+        $deletedCount = count(request('deleted_images', []));
+        $newCount = count(request()->file('images', []));
+
+        if (($existingCount - $deletedCount + $newCount) < 1) {
+            return back()
+                ->withErrors(['images' => 'A car must have at least one image. Please keep or add at least one photo.'])
+                ->withInput();
+        }
+
+        if (request()->filled('deleted_images')) {
+            $imagesToDelete = $car->images()->whereIn('id', request('deleted_images'))->get();
+            foreach ($imagesToDelete as $image) {
+                Storage::disk('public')->delete($image->image_path);
+                $image->delete();
+            }
+        }
+
+        if (request()->filled('positions')) {
+            foreach (request('positions') as $imageId => $position) {
+                $car->images()->where('id', $imageId)->update(['position' => $position]);
+            }
+        }
+
+        if (request()->hasFile('images')) {
+            $nextPosition = ($car->images()->max('position') ?? 0);
+            $storedPaths = [];
+            foreach (request()->file('images') as $index => $value) {
+                $storedPaths[] = [
+                    'image_path' => $value->store('images', 'public'),
+                    'position' => $nextPosition + $index + 1,
+                ];
+            }
+            $car->images()->createMany($storedPaths);
+        }
+
+        return redirect(route('car.images', $car))->with('images_updated', true);
+    }
     private function featureValues(): array
     {
         $featureKeys = [

@@ -37,4 +37,26 @@ window.toggleFavourite = function (event, carId, buttonEl) {
         .catch((error) => {
             console.error('Failed to toggle favourite:', error);
         });
+        
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+    const heroWrapper = document.getElementById('hero-car-wrapper');
+    const heroCarImage = document.getElementById('hero-car-image');
+    if (!heroWrapper || !heroCarImage) return;
+
+    heroWrapper.addEventListener('mousemove', (e) => {
+        const rect = heroWrapper.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+
+        const rotateY = (x - 0.5) * 20;
+        const rotateX = (0.5 - y) * 12;
+
+        heroCarImage.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+    });
+
+    heroWrapper.addEventListener('mouseleave', () => {
+        heroCarImage.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+});

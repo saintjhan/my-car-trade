@@ -1,4 +1,4 @@
-@props(['title'=>'Seyla', 'footerLinks'=>''])
+@props(['title'=>'JCE', 'footerLinks'=>''])
 <x-base-layout :$title bodyClass="bg-slate-100 flex flex-col min-h-screen">
             {{-- header --}}
         <x-layouts.header/>

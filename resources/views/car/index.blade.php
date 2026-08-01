@@ -44,7 +44,7 @@
                                 <a href="{{ route('car.edit', $car) }}" class="text-main-600 hover:text-main-800">
                                     <svg data-lucide="edit-3" class="w-6 h-6"></svg>
                                 </a>
-                                <a href="{{ route('car.show', $car) }}" class="text-accent-600 hover:text-accent-800">
+                                <a href="{{ route('car.images', $car) }}" class="text-accent-600 hover:text-accent-800">
                                     <svg data-lucide="scan-search" class="w-6 h-6"></svg>
                                 </a>
                                 <form action="{{ route('car.destroy', $car) }}" method="POST"

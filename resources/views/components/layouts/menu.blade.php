@@ -58,39 +58,38 @@
             </li>
         @endguest
         @auth
-        
-        <li>
-            {{-- User --}}
-            <x-dropdown id="userDropdown" :default="false">
-                <x-button :title="Illuminate\Support\Str::limit(ucwords(\Illuminate\Support\Facades\Auth::user()->name), 20, '...')"
-                        class="rounded-full w-full py-3 px-6  flex gap-2 items-center">
+
+            <li>
+                {{-- User --}}
+                <x-dropdown id="userDropdown" :default="false">
+                    <x-button :title="Illuminate\Support\Str::limit(
+                        ucwords(\Illuminate\Support\Facades\Auth::user()->name),
+                        20,
+                        '...',
+                    )" class="rounded-full w-full py-3 px-6  flex gap-2 items-center">
                         <x-slot:leftIcon>
                             <svg data-lucide="user-circle" class="w-5 h-5 "></svg>
                         </x-slot:leftIcon>
                         <x-slot:rightIcon>
                             <svg data-lucide="chevron-down" class="w-6 h-6 "></svg>
                         </x-slot:rightIcon>
-                </x-button>
-                <x-slot:dropdownContent>
-                    <p class="text-sm px-4 py-2 truncate">{{Str::ucfirst(\Illuminate\Support\Facades\Auth::user()->email)}}</p>
-                    <hr>
-                    <ul class="py-2 text-sm text-gray-700  " aria-labelledby="dropdownDefaultButton">
+                    </x-button>
+                    <x-slot:dropdownContent>
+                        <p class="text-sm px-4 py-2 truncate">
+                            {{ Str::ucfirst(\Illuminate\Support\Facades\Auth::user()->email) }}</p>
+                        <hr>
+                        <ul class="py-2 text-sm text-gray-700  " aria-labelledby="dropdownDefaultButton">
                             <li>
-                                <a >
-                                    <button type="submit" href=""
+                                <a href="{{ route('profile.edit') }}"
                                     class="flex px-4 py-2 justify-start gap-1 hover:bg-gray-100 w-full items-center">
-                                    <svg data-lucide="circle-user" class="w-4 h-4 "></svg>
-                                    Profile</button>
-                                </a>
+                                    <svg data-lucide="user-pen" class="w-4 h-4 "></svg>
+                                    Profile</a>
                             </li>
                             <li>
-                                <a href=""
-                                    class="">
-                                    <button type="submit" href=""
+                                <a href="{{ route('settings.edit') }}"
                                     class="flex px-4 py-2 justify-start gap-1 hover:bg-gray-100 w-full items-center">
                                     <svg data-lucide="settings" class="w-4 h-4 "></svg>
-                                    Settings</button>
-                                </a>
+                                    Settings</a>
                             </li>
                             <li>
                                 <form action="{{ route('logout') }}" method="POST">
@@ -101,12 +100,12 @@
                                         Logout</button>
                                 </form>
                             </li>
-                    </ul>
-                </x-slot:dropdownContent>
-            </x-dropdown>
-                
-           
-        </li>
+                        </ul>
+                    </x-slot:dropdownContent>
+                </x-dropdown>
+
+
+            </li>
         @endauth
     </ul>
 </div>

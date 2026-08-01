@@ -1,3 +1,65 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroFadeInImage {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes heroCarFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes heroShadowPulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.25;
+    }
+    50% {
+        transform: translateX(-50%) scale(0.85);
+        opacity: 0.15;
+    }
+}
+
+.hero-fade-in {
+    opacity: 0;
+    animation: heroFadeIn 0.7s ease-out forwards;
+}
+
+.hero-fade-in-image {
+    opacity: 0;
+    animation: heroFadeInImage 0.9s ease-out 0.2s forwards;
+}
+
+.hero-car-float {
+    animation: heroCarFloat 4s ease-in-out infinite;
+    animation-delay: 1.1s;
+}
+
+.hero-car-shadow {
+    animation: heroShadowPulse 4s ease-in-out infinite;
+    animation-delay: 1.1s;
+}
