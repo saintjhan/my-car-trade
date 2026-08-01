@@ -8,8 +8,8 @@
                 <div class="flex gap-6 w-full flex-col ">
                     {{-- makers , models , year --}}
                     <div class="flex gap-4 w-full">
-                        <x-model-selector label="Model" />
                         <x-maker-selector label="Maker" />
+                        <x-model-selector label="Model" :maker-id="old('maker_id')" />
                         <x-input-field name="year" placeholder="Year" label="Year" labelClass="font-medium	" />
                     </div>
                     {{-- Car Type --}}
@@ -32,7 +32,7 @@
                     {{-- state and city --}}
                     <div class="flex gap-4 w-full">
                         <x-state-selector label="State/Region" />
-                        <x-city-selector label="City" />
+                        <x-city-selector label="City" :state-id="old('state_id')" />
                     </div>
                     {{-- address and phone --}}
                     <div class="flex gap-4 w-full">
@@ -76,7 +76,7 @@
                     <ul id="images-preview" class="flex flex-wrap gap-4 mt-4">
                     </ul>
                     @error('images')
-                        <span class="text-red-500 text-sm block mt-2">{{ $message }}</span>
+                        <span id="images-error" class="text-red-500 text-sm block mt-2">{{ $message }}</span>
                     @enderror
 
                 </div>
@@ -132,6 +132,11 @@
         }
         inputElement.files = dataTransfer.files;
         renderPreviews(selectedFiles);
+
+        const imagesError = document.getElementById('images-error');
+        if (imagesError && selectedFiles.length > 0) {
+            imagesError.style.display = 'none';
+        }
     }
 
     function addFiles(newFiles) {
@@ -176,4 +181,49 @@
             console.log(key, value);
         }
     });
+
+    const stateSelect = document.getElementById('state_id');
+    const citySelect = document.getElementById('city_id');
+    const makerSelect = document.getElementById('maker_id');
+    const modelSelect = document.getElementById('model_id');
+
+    function resetSelect(select, placeholder) {
+        select.innerHTML = `<option value="" selected hidden>${placeholder}</option>`;
+    }
+
+    function populateSelect(select, items) {
+        select.innerHTML = '<option value="" selected hidden>-- Select --</option>';
+        items.forEach((item) => {
+            const option = document.createElement('option');
+            option.value = item.id;
+            option.textContent = item.name;
+            select.appendChild(option);
+        });
+    }
+
+    if (stateSelect && citySelect) {
+        stateSelect.addEventListener('change', () => {
+            if (!stateSelect.value) {
+                resetSelect(citySelect, 'City');
+                return;
+            }
+            fetch(`/api/cities?state_id=${stateSelect.value}`)
+                .then((res) => res.json())
+                .then((cities) => populateSelect(citySelect, cities))
+                .catch((err) => console.error('Failed to load cities:', err));
+        });
+    }
+
+    if (makerSelect && modelSelect) {
+        makerSelect.addEventListener('change', () => {
+            if (!makerSelect.value) {
+                resetSelect(modelSelect, 'Model');
+                return;
+            }
+            fetch(`/api/models?maker_id=${makerSelect.value}`)
+                .then((res) => res.json())
+                .then((models) => populateSelect(modelSelect, models))
+                .catch((err) => console.error('Failed to load models:', err));
+        });
+    }
 </script>

@@ -9,7 +9,7 @@
                 <div class="flex gap-6 w-full flex-col ">
                     {{-- makers , models , year --}}
                     <div class="flex gap-4 w-full">
-                        <x-model-selector label="Model" :value="$car->model->id" />
+                        <x-model-selector label="Model" :value="$car->model->id" :maker-id="$car->maker->id" />
                         <x-maker-selector label="Maker" :value="$car->maker->id" />
                         <x-input-field name="year" placeholder="Year" label="Year" :value="$car->year"
                             labelClass="font-medium	" />
@@ -35,7 +35,7 @@
                     {{-- state and city --}}
                     <div class="flex gap-4 w-full">
                         <x-state-selector label="State/Region" :value="$car->city->state->id" />
-                        <x-city-selector label="City" :value="$car->city->id" />
+                        <x-city-selector label="City" :value="$car->city->id" :state-id="$car->city->state->id" />
                     </div>
                     {{-- address and phone --}}
                     <div class="flex gap-4 w-full">
@@ -228,4 +228,48 @@
             console.log(key, value);
         }
     });
+    const stateSelect = document.getElementById('state_id');
+    const citySelect = document.getElementById('city_id');
+    const makerSelect = document.getElementById('maker_id');
+    const modelSelect = document.getElementById('model_id');
+
+    function resetSelect(select, placeholder) {
+        select.innerHTML = `<option value="" selected hidden>${placeholder}</option>`;
+    }
+
+    function populateSelect(select, items) {
+        select.innerHTML = '<option value="" selected hidden>-- Select --</option>';
+        items.forEach((item) => {
+            const option = document.createElement('option');
+            option.value = item.id;
+            option.textContent = item.name;
+            select.appendChild(option);
+        });
+    }
+
+    if (stateSelect && citySelect) {
+        stateSelect.addEventListener('change', () => {
+            if (!stateSelect.value) {
+                resetSelect(citySelect, 'City');
+                return;
+            }
+            fetch(`/api/cities?state_id=${stateSelect.value}`)
+                .then((res) => res.json())
+                .then((cities) => populateSelect(citySelect, cities))
+                .catch((err) => console.error('Failed to load cities:', err));
+        });
+    }
+
+    if (makerSelect && modelSelect) {
+        makerSelect.addEventListener('change', () => {
+            if (!makerSelect.value) {
+                resetSelect(modelSelect, 'Model');
+                return;
+            }
+            fetch(`/api/models?maker_id=${makerSelect.value}`)
+                .then((res) => res.json())
+                .then((models) => populateSelect(modelSelect, models))
+                .catch((err) => console.error('Failed to load models:', err));
+        });
+    }
 </script>

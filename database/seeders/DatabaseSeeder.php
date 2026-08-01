@@ -56,9 +56,12 @@ class DatabaseSeeder extends Seeder
         ];
         // create states
         foreach ($states as $state => $cities) {
-            State::factory()->state(['name' => $state])
-                ->has(City::factory()->count(count($cities)))
-                ->sequence(...array_map(fn($city) => ['name' => $city], $cities))
+            State::factory()->state(['name' => ucwords($state, " \t\r\n\f\v-")])
+                ->has(
+                    City::factory()
+                        ->count(count($cities))
+                        ->sequence(...array_map(fn($city) => ['name' => ucwords($city, " \t\r\n\f\v-")], $cities))
+                )
                 ->create();
         }
 
@@ -75,8 +78,11 @@ class DatabaseSeeder extends Seeder
         //create makers data 
         foreach ($makers as $maker => $models) {
             Maker::factory()->state(['name' => $maker])
-                ->has(Model::factory()->count(count($models)))
-                ->sequence(...array_map(fn($model) => ['name' => $model], $models))
+                ->has(
+                    Model::factory()
+                        ->count(count($models))
+                        ->sequence(...array_map(fn($model) => ['name' => $model], $models))
+                )
                 ->create();
         }
 

@@ -306,4 +306,18 @@ class CarController extends Controller
             ->paginate(10);
         return view('car.watchlist', compact('cars'));
     }
+    public function toggleFavourite(Car $car)
+    {
+        $user = Auth::user();
+
+        if ($user->favouriteCars()->where('car_id', $car->id)->exists()) {
+            $user->favouriteCars()->detach($car->id);
+            $favorited = false;
+        } else {
+            $user->favouriteCars()->attach($car->id);
+            $favorited = true;
+        }
+
+        return response()->json(['favorited' => $favorited]);
+    }
 }

@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('models', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('maker_id')->constanted('makers');
+            $table->foreignId('maker_id')->constrained('makers');
             $table->string('name', 45);
         });
     }

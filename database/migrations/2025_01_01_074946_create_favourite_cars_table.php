@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('favourite_cars', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('car_id')->constanted('cars');
-            $table->foreignId('user_id')->constanted('users');
+            $table->foreignId('car_id')->constrained('cars');
+            $table->foreignId('user_id')->constrained('users');
         });
     }
 

@@ -12,7 +12,7 @@ class CitySelector extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct()
+   public function __construct(public $value = null, public $stateId = null)
     {
         //
     }
@@ -22,11 +22,15 @@ class CitySelector extends Component
      */
     public function render(): View|Closure|string
     {
-        $cities = City::get();
+        $cities = $this->stateId
+            ? City::where('state_id', $this->stateId)->get()
+            : collect();
+
         return view('components.selector',[
             "items" => $cities,
             "name" => "city_id",
-            "placeholder" => "City"
+            "placeholder" => "City",
+            "value" => $this->value,
         ]);
     }
 }

@@ -13,16 +13,16 @@ return new class extends Migration
     {
         Schema::create('cars', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('maker_id')->constanted('makers');
-            $table->foreignId('model_id')->constanted('models');
+            $table->foreignId('maker_id')->constrained('makers');
+            $table->foreignId('model_id')->constrained('models');
             $table->integer('year');
             $table->integer('price');
             $table->string('vin', 255);
             $table->integer('mileage');
-            $table->foreignId('car_type_id')->constanted('car_types');
-            $table->foreignId('fuel_type_id')->constanted('fuel_types');
-            $table->foreignId('user_id')->constanted('users');
-            $table->foreignId('city_id')->constanted('cities');
+            $table->foreignId('car_type_id')->constrained('car_types');
+            $table->foreignId('fuel_type_id')->constrained('fuel_types');
+            $table->foreignId('user_id')->constrained('users');
+            $table->foreignId('city_id')->constrained('cities');
             $table->string('address', 255);
             $table->string('phone', 45);
             $table->longText('description')->nullable();

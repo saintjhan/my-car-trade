@@ -129,10 +129,11 @@
     <div class="email-wrapper">
         <div class="email-container">
             <div class="logo">
-                <img src="https://raw.githubusercontent.com/Seyla123/Laravel-cars-selling-website/refs/heads/develop/public/assets/images/jce-logo.png" alt="AutoMarket Logo">
+                <img src="https://raw.githubusercontent.com/saintjhan/my-car-trade/refs/heads/main/public/assets/images/jce-logo.png" alt="AutoMarket Logo">
+                
             </div>
 
-            <h1 class="welcome-header">Welcome to Jhan's Car Exchange! 🚗</h1>
+            <h1 class="welcome-header">Welcome to JCE! 🚗</h1>
 
             <p class="welcome-message">
                 Hi {{ $user->name }}, thanks for joining Jhan's Car Exchange! To get started and secure your account,

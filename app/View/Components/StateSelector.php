@@ -12,7 +12,7 @@ class StateSelector extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct()
+    public function __construct(public $value = null)
     {
         //
     }
@@ -26,7 +26,8 @@ class StateSelector extends Component
         return view('components.selector',[
             "items"=>$states,
             "name"=>"state_id", 
-            "placeholder"=>"State/Region"
+            "placeholder"=>"State/Region",
+            "value"=>$this->value,
         ]);
     }
 }

@@ -5,11 +5,15 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\RegisterUserController;
 use App\Http\Controllers\VerifyEmaillController;
+use App\Http\Controllers\OptionsController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
 // Home
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/api/cities', [OptionsController::class, 'citiesByState'])->name('api.cities');
+Route::get('/api/models', [OptionsController::class, 'modelsByMaker'])->name('api.models');
 
 // Auth
 Route::get('/register', [RegisterUserController::class, 'create'])->name('register');
@@ -44,6 +48,7 @@ Route::middleware(['auth','verified'])->group(function () {
         Route::get('/{car}/edit', [CarController::class, 'edit'])->name('car.edit')->can('edit', 'car');
         Route::put('/update/{car}', [CarController::class, 'update'])->name('car.update')->can('edit', 'car');
         Route::delete('/{car}', [CarController::class, 'destroy'])->name('car.destroy')->can('delete', 'car');
+        Route::post('/{car}/favourite', [CarController::class, 'toggleFavourite'])->name('car.favourite');
     });
 });
 

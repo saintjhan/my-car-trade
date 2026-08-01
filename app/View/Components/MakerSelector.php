@@ -12,7 +12,7 @@ class MakerSelector extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct()
+    public function __construct(public $value = null)
     {
         //
     }
@@ -26,7 +26,8 @@ class MakerSelector extends Component
         return view('components.selector',[
             "items" => $makers,
             "name" => "maker_id",
-            "placeholder" => "Maker"
+            "placeholder" => "Maker",
+            "value" => $this->value,
         ]);
     }
 }

@@ -12,7 +12,7 @@ class ModelSelector extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct()
+    public function __construct(public $value = null, public $makerId = null)
     {
 
     }
@@ -22,11 +22,15 @@ class ModelSelector extends Component
      */
     public function render(): View|Closure|string
     {
-        $models = Model::get();
+        $models = $this->makerId
+            ? Model::where('maker_id', $this->makerId)->get()
+            : collect();
+
         return view('components.selector', [
             "items"=> $models,
             "name"=>"model_id",
-            "placeholder" => "Model"
+            "placeholder" => "Model",
+            "value" => $this->value,
         ]);
     }
 }
