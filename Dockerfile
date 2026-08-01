@@ -39,9 +39,14 @@ RUN composer dump-autoload --optimize \
 
 EXPOSE 10000
 
-# Render sets $PORT; migrate/seed runs before the server starts
+# Render sets $PORT; migrate runs before the server starts.
+# NOTE: seeding was removed from this command - it ran on every deploy,
+# which conflicts with real user data (favorites, new registrations)
+# once the app has live users. Seed manually once via Render's Shell
+# tab if you ever need to reseed a fresh database:
+#   php artisan db:seed --force
 CMD php artisan config:cache \
     && php artisan route:cache \
     && php artisan storage:link \
-    && php artisan migrate --seed --force \
+    && php artisan migrate --force \
     && php artisan serve --host=0.0.0.0 --port=${PORT:-10000}
