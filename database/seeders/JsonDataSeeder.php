@@ -80,6 +80,19 @@ class JsonDataSeeder extends Seeder
             foreach (array_chunk($rows, 500) as $chunk) {
                 DB::table($table)->insert($chunk);
             }
+            // Rows above were inserted with explicit `id` values from the
+            // exported JSON. Postgres doesn't auto-advance a table's identity
+            // sequence when you insert an explicit id (MySQL does), so without
+            // this, the next real INSERT (e.g. a user registering) would try to
+            // reuse an id the seeder already took and fail with a unique
+            // violation on the primary key.
+            if (DB::getDriverName() === 'pgsql') {
+                foreach ($tables as $table) {
+                    DB::statement(
+                        "SELECT setval(pg_get_serial_sequence('{$table}', 'id'), COALESCE((SELECT MAX(id) FROM {$table}), 1))"
+                    );
+                }
+            }
         }
     }
 }
